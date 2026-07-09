@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍱 점심 뭐 먹지?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9966,#ff5e62);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:420px;
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.food{
+    font-size:35px;
+    font-weight:bold;
+    margin:20px 0;
+    color:#ff5722;
+    min-height:60px;
+}
+
+.category{
+    font-size:20px;
+    color:#666;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    background:#ff5722;
+    color:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#e64a19;
+}
+
+@media(max-width:500px){
+    h1{font-size:28px;}
+    .food{font-size:28px;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+<h1>🍱 점심 뭐 먹지?</h1>
+
+<div class="food" id="food">
+버튼을 눌러 추천받으세요!
+</div>
+
+<div class="category" id="category"></div>
+
+<button onclick="recommend()">
+🎲 점심 추천받기
+</button>
+
+</div>
+
+<script>
+
+const foods=[
+
+["한식","🍚 김치찌개"],
+["한식","🍚 된장찌개"],
+["한식","🍚 순두부찌개"],
+["한식","🍚 제육볶음"],
+["한식","🍚 불고기"],
+["한식","🍚 비빔밥"],
+["한식","🍚 돌솥비빔밥"],
+["한식","🍚 냉면"],
+["한식","🍚 물냉면"],
+["한식","🍚 비빔냉면"],
+["한식","🍚 삼겹살"],
+["한식","🍚 갈비탕"],
+["한식","🍚 설렁탕"],
+["한식","🍚 곰탕"],
+["한식","🍚 감자탕"],
+["한식","🍚 뼈해장국"],
+["한식","🍚 육개장"],
+["한식","🍚 칼국수"],
+["한식","🍚 떡국"],
+["한식","🍚 닭갈비"],
+
+["중식","🥟 짜장면"],
+["중식","🥟 짬뽕"],
+["중식","🥟 볶음밥"],
+["중식","🥟 탕수육"],
+["중식","🥟 깐풍기"],
+["중식","🥟 유린기"],
+["중식","🥟 마파두부"],
+["중식","🥟 고추잡채"],
+["중식","🥟 양장피"],
+["중식","🥟 마라탕"],
+["중식","🥟 마라샹궈"],
+["중식","🥟 꿔바로우"],
+["중식","🥟 탄탄면"],
+["중식","🥟 우육면"],
+["중식","🥟 딤섬"],
+
+["일식","🍣 돈카츠"],
+["일식","🍣 규동"],
+["일식","🍣 가츠동"],
+["일식","🍣 오야코동"],
+["일식","🍣 카레라이스"],
+["일식","🍣 우동"],
+["일식","🍣 소바"],
+["일식","🍣 라멘"],
+["일식","🍣 초밥"],
+["일식","🍣 회덮밥"],
+["일식","🍣 텐동"],
+["일식","🍣 오코노미야키"],
+["일식","🍣 타코야키"],
+["일식","🍣 야키소바"],
+["일식","🍣 장어덮밥"]
+
+];
+
+function recommend(){
+
+const random=Math.floor(Math.random()*foods.length);
+
+document.getElementById("food").innerHTML=foods[random][1];
+
+document.getElementById("category").innerHTML="📌 "+foods[random][0];
+
+}
+
+</script>
+
+</body>
+</html>
